@@ -1,0 +1,18 @@
+def quick_sort(array):
+    if len(array) <= 1:
+        return list(array)
+
+    pivot = array[0]
+    less = []
+    equal = []
+    greater = []
+
+    for item in array:
+        if item < pivot:
+            less.append(item)
+        elif item > pivot:
+            greater.append(item)
+        else:
+            equal.append(item)
+
+    return quick_sort(less) + equal + quick_sort(greater)
