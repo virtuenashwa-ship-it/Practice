@@ -1,0 +1,20 @@
+def verify_card_number(card_number):
+    cleaned = card_number.replace("-", "").replace(" ", "")
+    digits = [int(digit) for digit in cleaned]
+
+    # Exclude the rightmost check digit and work right-to-left
+    reversed_payload = digits[:-1][::-1]
+    total = digits[-1]
+
+    for index, digit in enumerate(reversed_payload):
+        if index % 2 == 0:
+            doubled = digit * 2
+            if doubled > 9:
+                doubled -= 9
+            total += doubled
+        else:
+            total += digit
+
+    if total % 10 == 0:
+        return "VALID!"
+    return "INVALID!"
