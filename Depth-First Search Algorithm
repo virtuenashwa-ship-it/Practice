@@ -1,0 +1,13 @@
+def dfs(matrix, start_node):
+    visited = []
+    stack = [start_node]
+
+    while stack:
+        current = stack.pop()
+        if current not in visited:
+            visited.append(current)
+            for neighbor, is_connected in enumerate(matrix[current]):
+                if is_connected and neighbor not in visited:
+                    stack.append(neighbor)
+
+    return visited
